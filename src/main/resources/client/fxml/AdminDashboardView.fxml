@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.auctionhub.client.controller.AdminDashboardController"
+            styleClass="dashboard-page admin-page">
+    <top>
+        <VBox spacing="16" styleClass="page-header admin-header">
+            <padding>
+                <Insets top="26" right="28" bottom="20" left="28"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <VBox spacing="4">
+                    <Label text="Admin Dashboard" styleClass="page-title"/>
+                    <Label text="Tổng quan người dùng, phiên đấu giá và thao tác vận hành." styleClass="page-subtitle"/>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button text="REFRESH" onAction="#loadOverview" styleClass="soft-action-button"/>
+                <Button text="MARK PAID" onAction="#handleMarkPaid" styleClass="soft-action-button"/>
+                <Button text="CANCEL AUCTION" onAction="#handleCancelAuction" styleClass="danger-button"/>
+            </HBox>
+            <HBox spacing="14" alignment="CENTER_LEFT" styleClass="stats-row">
+                <VBox spacing="4" styleClass="stat-card">
+                    <Label text="USERS" styleClass="stat-label"/>
+                    <Label fx:id="totalUsersLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="4" styleClass="stat-card">
+                    <Label text="AUCTIONS" styleClass="stat-label"/>
+                    <Label fx:id="totalAuctionsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="4" styleClass="stat-card">
+                    <Label text="RUNNING" styleClass="stat-label"/>
+                    <Label fx:id="runningAuctionsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="4" styleClass="stat-card">
+                    <Label text="FINISHED" styleClass="stat-label"/>
+                    <Label fx:id="finishedAuctionsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.52" styleClass="clean-split-pane">
+            <items>
+                <VBox spacing="14" styleClass="admin-table-card">
+                    <padding>
+                        <Insets top="18" right="18" bottom="18" left="18"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Người dùng hệ thống" styleClass="card-title"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Label text="USERS" styleClass="live-chip cyan"/>
+                    </HBox>
+                    <TableView fx:id="userTable" VBox.vgrow="ALWAYS" styleClass="table-view admin-table user-table">
+                        <columns>
+                            <TableColumn fx:id="usernameColumn" text="Username" prefWidth="165"/>
+                            <TableColumn fx:id="userRoleColumn" text="Role" prefWidth="120"/>
+                            <TableColumn fx:id="userEmailColumn" text="Email" prefWidth="260"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="14" styleClass="admin-table-card">
+                    <padding>
+                        <Insets top="18" right="18" bottom="18" left="18"/>
+                    </padding>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Danh sách phiên đấu giá" styleClass="card-title"/>
+                        <Pane HBox.hgrow="ALWAYS"/>
+                        <Label text="AUCTIONS" styleClass="live-chip"/>
+                    </HBox>
+                    <TableView fx:id="adminAuctionTable" VBox.vgrow="ALWAYS" styleClass="table-view admin-table auction-admin-table">
+                        <columns>
+                            <TableColumn fx:id="adminAuctionTitleColumn" text="Auction" prefWidth="230"/>
+                            <TableColumn fx:id="adminAuctionStatusColumn" text="Status" prefWidth="125"/>
+                            <TableColumn fx:id="adminAuctionPriceColumn" text="Current price" prefWidth="155"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

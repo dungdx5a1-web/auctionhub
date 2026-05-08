@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.auctionhub.client.controller.RegisterController"
+           styleClass="app-root auth-root">
+    <children>
+        <HBox maxWidth="Infinity" maxHeight="Infinity" styleClass="auth-shell">
+            <children>
+                <StackPane prefWidth="500" minWidth="460" HBox.hgrow="SOMETIMES" styleClass="auth-hero">
+                    <children>
+                        <Region prefWidth="820" prefHeight="34" rotate="-7" translateY="-60" styleClass="hero-glow hero-glow-one"/>
+                        <Region prefWidth="760" prefHeight="28" rotate="-20" translateY="170" styleClass="hero-glow hero-glow-two"/>
+                        <VBox alignment="TOP_LEFT" spacing="18" StackPane.alignment="TOP_LEFT">
+                            <padding>
+                                <Insets top="76" right="34" bottom="34" left="34"/>
+                            </padding>
+                            <Label text="AUCTIONHUB" styleClass="hero-brand" wrapText="true"/>
+                            <Label text="Create your auction account" styleClass="hero-subtitle"/>
+                        </VBox>
+                    </children>
+                </StackPane>
+
+                <VBox alignment="TOP_CENTER" spacing="0" HBox.hgrow="ALWAYS" styleClass="auth-content">
+                    <children>
+                        <HBox alignment="CENTER_RIGHT" spacing="44" styleClass="auth-nav">
+                            <padding>
+                                <Insets top="46" right="66" bottom="18" left="66"/>
+                            </padding>
+                            <Label text="⌂ Home" styleClass="auth-nav-link active"/>
+                            <Label text="About us" styleClass="auth-nav-link"/>
+                            <Label text="Contact" styleClass="auth-nav-link"/>
+                            <Hyperlink text="Log in" onAction="#backToLogin" styleClass="auth-login-link"/>
+                        </HBox>
+
+                        <Pane VBox.vgrow="ALWAYS" minHeight="16"/>
+
+                        <VBox alignment="CENTER" spacing="14" maxWidth="520" styleClass="auth-form-card register-card">
+                            <children>
+                                <Label text="REGISTER" styleClass="auth-title"/>
+                                <Label text="Tạo tài khoản để tham gia đặt giá hoặc mở phiên đấu giá mới"
+                                       wrapText="true" styleClass="auth-lead"/>
+
+                                <VBox spacing="12" maxWidth="500">
+                                    <children>
+                                        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="input-shell compact">
+                                            <Label text="♟" styleClass="input-icon"/>
+                                            <TextField fx:id="usernameField" promptText="Tên đăng nhập" HBox.hgrow="ALWAYS" styleClass="input-inside"/>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="input-shell compact">
+                                            <Label text="☻" styleClass="input-icon"/>
+                                            <TextField fx:id="fullNameField" promptText="Họ tên" HBox.hgrow="ALWAYS" styleClass="input-inside"/>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="input-shell compact">
+                                            <Label text="✉" styleClass="input-icon"/>
+                                            <TextField fx:id="emailField" promptText="Email" HBox.hgrow="ALWAYS" styleClass="input-inside"/>
+                                        </HBox>
+                                        <ComboBox fx:id="roleComboBox" promptText="Vai trò" maxWidth="Infinity" styleClass="auth-combo"/>
+                                        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="input-shell compact">
+                                            <Label text="▣" styleClass="input-icon"/>
+                                            <PasswordField fx:id="passwordField" promptText="Mật khẩu" HBox.hgrow="ALWAYS" styleClass="input-inside"/>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="input-shell compact">
+                                            <Label text="▣" styleClass="input-icon"/>
+                                            <PasswordField fx:id="confirmPasswordField" promptText="Xác nhận mật khẩu" HBox.hgrow="ALWAYS" styleClass="input-inside"/>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <Button text="Đăng ký" onAction="#handleRegister" minWidth="240" prefHeight="52" styleClass="login-submit-button"/>
+                                <Hyperlink text="Quay lại đăng nhập" onAction="#backToLogin" styleClass="register-link"/>
+
+                                <HBox alignment="CENTER" spacing="10" maxWidth="500" styleClass="auth-status-row">
+                                    <children>
+                                        <ProgressIndicator fx:id="loadingIndicator" prefWidth="24" prefHeight="24" visible="false"/>
+                                        <Label fx:id="statusLabel" text="Seller có thể tạo phiên đấu giá, Bidder có thể đặt giá."
+                                               wrapText="true" styleClass="form-note"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+
+                        <Pane VBox.vgrow="ALWAYS" minHeight="24"/>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</StackPane>
